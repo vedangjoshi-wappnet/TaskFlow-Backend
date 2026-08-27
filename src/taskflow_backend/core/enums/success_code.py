@@ -1,0 +1,5 @@
+from enum import Enum
+
+class SuccessCode(str, Enum):
+    USER_REGISTERED_SUCCESS = "USER_REGISTERED_SUCCESS"
+    USER_LOGIN_SUCCESS = "USER_LOGIN_SUCCESS"

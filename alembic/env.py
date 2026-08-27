@@ -5,9 +5,9 @@ from alembic import context
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
-from src.taskflow_backend import models
-from src.taskflow_backend.core.config import settings
-from src.taskflow_backend.db.base import Base
+from taskflow_backend import models
+from taskflow_backend.core.config import settings
+from taskflow_backend.db.base import Base
 
 config = context.config
 

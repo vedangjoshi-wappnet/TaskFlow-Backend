@@ -1,22 +1,20 @@
-from sqlalchemy import create_engine
+from typing import AsyncGenerator
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from taskflow_backend.core.config import settings
-from sqlalchemy.orm import Session, sessionmaker
 
-engine = create_engine(
-    url = settings.database_url
+engine = create_async_engine(
+    url=settings.database_url,
+    echo=False,
 )
 
-SessionLocal = sessionmaker(
-    bind = engine,
-    class_ = Session,
-    autocommit = False,
-    autoflush = False
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+    autocommit=False,
+    autoflush=False,
 )
 
-def get_db():
-    db = SessionLocal()
-    
-    try:
-        yield db
-    finally:
-        db.close()
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    async with AsyncSessionLocal() as session:
+        yield session

@@ -1,0 +1,5 @@
+{
+    "USER_ALREADY_EXISTS": "The user with this email address is already registered.",
+    "USER_REGISTERED_SUCCESS": "User registered successfully.",
+    "USER_LOGIN_SUCCESS": "User is logged in successfully."
+}

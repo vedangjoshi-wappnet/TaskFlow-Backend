@@ -1,8 +1,8 @@
 from datetime import datetime
-from sqlalchemy import Boolean, Integer, DateTime, String, func
+from sqlalchemy import Integer, DateTime, String, func
 from sqlalchemy.orm import Mapped, mapped_column
-from src.taskflow_backend.db.base import Base
-from src.taskflow_backend.core.enums.user import UserStatus
+from taskflow_backend.db.base import Base
+from taskflow_backend.core.enums.user import UserStatus
 
 class User(Base):
     __tablename__ = "users"

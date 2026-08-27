@@ -16,20 +16,32 @@ class TranslationService:
         for language in Language:
             file_path = locales_path / f"{language.value}.json"
 
-            with file_path.open(
-                "r",
-                encoding="utf-8",
-            ) as file:
-                self.translations[language.value] = json.load(file)
+            if file_path.exists():
+                try:
+                    with file_path.open(
+                        "r",
+                        encoding="utf-8",
+                    ) as file:
+                        self.translations[language.value] = json.load(file)
+                except Exception:
+                    self.translations[language.value] = {}
+            else:
+                self.translations[language.value] = {}
 
     def translate(
         self,
         key: str,
-        language: Language,
+        language: Language = Language.EN,
     ) -> str:
         language_translations = self.translations.get(
             language.value,
             {},
         )
 
-        return language_translations.get(key, key)
+        translated = language_translations.get(key)
+        if translated:
+            return translated
+
+        # Fallback to EN if translation not found in requested language
+        en_translations = self.translations.get(Language.EN.value, {})
+        return en_translations.get(key, key)
