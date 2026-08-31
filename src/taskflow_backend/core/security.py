@@ -15,11 +15,13 @@ def create_access_token(user_id: int) -> str:
     expire = datetime.now(timezone.utc) + timedelta(
         minutes = settings.access_token_expire_minutes
     )
+    now = datetime.now(timezone.utc)
 
     payload = {
         "sub": str(user_id),
         "type": "access",
         "exp": expire,
+        "iat": now,
     }
 
     return jwt.encode(
@@ -32,11 +34,13 @@ def create_refresh_token(user_id: int) -> str:
     expire = datetime.now(timezone.utc) + timedelta(
         days = settings.refresh_token_expire_days
     )
+    now = datetime.now(timezone.utc)
 
     payload = {
         "sub": str(user_id),
         "type": "refresh",
         "exp": expire,
+        "iat": now,
     }
 
     return jwt.encode(

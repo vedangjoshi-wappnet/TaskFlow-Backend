@@ -8,7 +8,10 @@ from taskflow_backend.core.exception_handlers import (
     validation_exception_handler,
 )
 from taskflow_backend.core.exceptions import AppException
-from taskflow_backend.routers import auth_router
+from taskflow_backend.core.enums.success_code import SuccessCode
+from taskflow_backend.routers import auth_router, task_router
+from taskflow_backend.schemas.common import SuccessResponse
+from taskflow_backend.utils.response import success_response
 
 app = FastAPI(
     title="TaskFlow Backend",
@@ -24,7 +27,11 @@ app.add_exception_handler(Exception, generic_exception_handler)
 
 # Include routers
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(task_router, prefix="/api/v1")
 
-@app.get("/", tags=["Health"])
-async def root():
-    return {"message": "TaskFlow API is running"}
+@app.get("/", tags=["Health"], response_model=SuccessResponse[dict[str, str]])
+async def root() -> SuccessResponse[dict[str, str]]:
+    return success_response(
+        code=SuccessCode.SERVICE_RUNNING,
+        data={"service": "TaskFlow API"},
+    )

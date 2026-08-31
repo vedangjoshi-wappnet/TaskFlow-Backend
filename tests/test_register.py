@@ -37,7 +37,7 @@ async def test_register_user_success(client, mock_db_session):
         updated_at=now,
     )
     
-    with patch("taskflow_backend.routers.auth.UserRepository") as mock_repo_cls:
+    with patch("taskflow_backend.api.dependencies.UserRepository") as mock_repo_cls:
         mock_repo = MagicMock()
         mock_repo.get_by_email = AsyncMock(return_value=None)
         mock_repo.create = AsyncMock(return_value=mock_user)
@@ -78,7 +78,7 @@ async def test_register_user_i18n_hindi(client, mock_db_session):
         updated_at=now,
     )
 
-    with patch("taskflow_backend.routers.auth.UserRepository") as mock_repo_cls:
+    with patch("taskflow_backend.api.dependencies.UserRepository") as mock_repo_cls:
         mock_repo = MagicMock()
         mock_repo.get_by_email = AsyncMock(return_value=None)
         mock_repo.create = AsyncMock(return_value=mock_user)
@@ -117,7 +117,7 @@ async def test_register_user_duplicate_email(client):
         updated_at=now,
     )
 
-    with patch("taskflow_backend.routers.auth.UserRepository") as mock_repo_cls:
+    with patch("taskflow_backend.api.dependencies.UserRepository") as mock_repo_cls:
         mock_repo = MagicMock()
         mock_repo.get_by_email = AsyncMock(return_value=existing_user)
         mock_repo_cls.return_value = mock_repo

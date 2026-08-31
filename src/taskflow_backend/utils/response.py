@@ -1,18 +1,23 @@
 from typing import Any, TypeVar
-from taskflow_backend.schemas.common import (APIResponse, ErrorDetail)
+
+from taskflow_backend.core.enums.language import Language
+from taskflow_backend.core.enums.success_code import SuccessCode
+from taskflow_backend.core.i18n import TranslationService
+from taskflow_backend.schemas.common import ErrorDetail, ErrorResponse, SuccessResponse
 
 T = TypeVar("T")
 
+translation_service = TranslationService()
+
 def success_response(
-    message: str,
+    code: SuccessCode,
     data: T | None = None,
     meta: dict[str, Any] | None = None,
-) -> APIResponse[T]:
-    return APIResponse(
-        success=True,
-        message=message,
+    language: Language = Language.EN,
+) -> SuccessResponse[T]:
+    return SuccessResponse(
+        message=translation_service.translate(code.value, language),
         data=data,
-        error=None,
         meta=meta,
     )
 
@@ -21,14 +26,8 @@ def error_response(
     message: str,
     code: str,
     details: Any | None = None,
-) -> APIResponse[None]:
-    return APIResponse(
-        success=False,
+) -> ErrorResponse:
+    return ErrorResponse(
         message=message,
-        data=None,
-        error=ErrorDetail(
-            code=code,
-            details=details,
-        ),
-        meta=None,
+        error=ErrorDetail(code=code, details=details),
     )

@@ -1,5 +1,10 @@
 {
     "USER_ALREADY_EXISTS": "The user with this email address is already registered.",
     "USER_REGISTERED_SUCCESS": "User registered successfully.",
-    "USER_LOGIN_SUCCESS": "User is logged in successfully."
+    "USER_LOGIN_SUCCESS": "User is logged in successfully.",
+    "USER_NOT_FOUND": "User not found.",
+    "ALL_TASKS_RETRIEVED_SUCCESSFULLY": "All tasks retrieved successfully.",
+    "SERVICE_RUNNING": "TaskFlow API is running.",
+    "UNAUTHORIZED": "Please login.",
+    "NEW_TASK_CREATED_SUCCESSFULLY": "New Task is created successfully."
 }

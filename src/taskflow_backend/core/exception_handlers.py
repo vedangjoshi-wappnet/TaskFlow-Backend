@@ -6,6 +6,7 @@ from taskflow_backend.core.enums.error_code import ErrorCode
 from taskflow_backend.core.enums.language import Language
 from taskflow_backend.core.exceptions import AppException
 from taskflow_backend.core.i18n import TranslationService
+from taskflow_backend.schemas.common import ErrorDetail, ErrorResponse
 
 translation_service = TranslationService()
 
@@ -25,37 +26,24 @@ async def app_exception_handler(
     msg_key = exc.message or exc.code.value
     message = translation_service.translate(msg_key, language)
 
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={
-            "success": False,
-            "message": message,
-            "data": None,
-            "error": {
-                "code": exc.code.value,
-                "details": exc.details,
-            },
-            "meta": None,
-        },
+    response = ErrorResponse(
+        message=message,
+        error=ErrorDetail(code=exc.code.value, details=exc.details),
     )
+    return JSONResponse(status_code=exc.status_code, content=response.model_dump())
 
 async def generic_exception_handler(
     request: Request,
     exc: Exception,
 ) -> JSONResponse:
-    return JSONResponse(
-        status_code=500,
-        content={
-            "success": False,
-            "message": getattr(exc, "message", str(exc) or "Internal server error"),
-            "data": None,
-            "error": {
-                "code": ErrorCode.INTERNAL_SERVER_ERROR.value,
-                "details": getattr(exc, "details", None),
-            },
-            "meta": None,
-        },
+    response = ErrorResponse(
+        message=getattr(exc, "message", str(exc) or "Internal server error"),
+        error=ErrorDetail(
+            code=ErrorCode.INTERNAL_SERVER_ERROR.value,
+            details=getattr(exc, "details", None),
+        ),
     )
+    return JSONResponse(status_code=500, content=response.model_dump())
 
 async def validation_exception_handler(
     request: Request,
@@ -80,42 +68,21 @@ async def validation_exception_handler(
             }
         )
 
-    return JSONResponse(
-        status_code=422,
-        content={
-            "success": False,
-            "message": "Validation failed",
-            "data": None,
-            "error": {
-                "code": ErrorCode.VALIDATION_ERROR.value,
-                "details": details,
-            },
-            "meta": None,
-        },
+    response = ErrorResponse(
+        message="Validation failed",
+        error=ErrorDetail(code=ErrorCode.VALIDATION_ERROR.value, details=details),
     )
+    return JSONResponse(status_code=422, content=response.model_dump())
 
 async def http_exception_handler(
     request: Request,
     exc: HTTPException,
 ) -> JSONResponse:
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={
-            "success": False,
-            "message": (
-                exc.detail
-                if isinstance(exc.detail, str)
-                else "Request failed"
-            ),
-            "data": None,
-            "error": {
-                "code": "HTTP_ERROR",
-                "details": (
-                    None
-                    if isinstance(exc.detail, str)
-                    else exc.detail
-                ),
-            },
-            "meta": None,
-        },
+    response = ErrorResponse(
+        message=exc.detail if isinstance(exc.detail, str) else "Request failed",
+        error=ErrorDetail(
+            code="HTTP_ERROR",
+            details=None if isinstance(exc.detail, str) else exc.detail,
+        ),
     )
+    return JSONResponse(status_code=exc.status_code, content=response.model_dump())
