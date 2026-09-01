@@ -6,5 +6,7 @@
     "ALL_TASKS_RETRIEVED_SUCCESSFULLY": "All tasks retrieved successfully.",
     "SERVICE_RUNNING": "TaskFlow API is running.",
     "UNAUTHORIZED": "Please login.",
-    "NEW_TASK_CREATED_SUCCESSFULLY": "New Task is created successfully."
+    "NEW_TASK_CREATED_SUCCESSFULLY": "New Task is created successfully.",
+    "TASK_RETRIEVED_SUCCESSFULLY": "Task retrieved successfully.",
+    "TASK_NOT_FOUND": "Task not found."
 }
