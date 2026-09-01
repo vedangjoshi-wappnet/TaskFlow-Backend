@@ -8,11 +8,13 @@ from taskflow_backend.core.enums.error_code import ErrorCode
 from taskflow_backend.core.enums.language import Language
 from taskflow_backend.core.exceptions import UnauthorizedException
 from taskflow_backend.db.database import get_db
+from taskflow_backend.mail.send_mail import SendMail
 from taskflow_backend.models.user import User
 from taskflow_backend.repositories.task_repository import TaskRepository
 from taskflow_backend.repositories.user_repository import UserRepository
 from taskflow_backend.services.task_service import TaskService
 from taskflow_backend.services.user_service import UserService
+from taskflow_backend.mail.service import MailService
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -61,11 +63,21 @@ async def get_current_user(
 
 def get_user_service(db: AsyncSession = Depends(get_db)) -> UserService:
     user_repository = UserRepository(db)
-    
-    return UserService(user_repository)
+    send_mail = get_send_mail(mail_service=get_mail_service())
+
+    return UserService(
+        user_repository=user_repository,
+        send_mail=send_mail,
+    )
 
 def get_task_service(db: AsyncSession = Depends(get_db)) -> TaskService:
     return TaskService(
         task_repository=TaskRepository(db),
         user_repository=UserRepository(db),
     )
+
+def get_mail_service() -> MailService:
+    return MailService()
+
+def get_send_mail(mail_service: MailService = Depends(get_mail_service)) -> SendMail:
+    return SendMail(mail_service=mail_service)

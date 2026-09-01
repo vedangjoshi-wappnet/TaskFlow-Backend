@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, BackgroundTasks, Depends, status
 
 from taskflow_backend.api.dependencies import get_language, get_user_service
 from taskflow_backend.core.enums.language import Language
@@ -28,10 +28,11 @@ router = APIRouter(
 )
 async def register_user(
     payload: UserRegistrationRequest,
+    background_tasks: BackgroundTasks,
     user_service: UserService = Depends(get_user_service),
     language: Language = Depends(get_language),
 ) -> SuccessResponse[UserResponse]:
-    user = await user_service.register(payload)
+    user = await user_service.register(payload, background_tasks)
 
     user_data = UserResponse.model_validate(user)
 
